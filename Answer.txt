@@ -1,0 +1,113 @@
+Process Management
+
+Course: CSE233 – Operating Systems
+
+1. Process Creation using fork()
+
+I used the fork() system call to create a child process.
+
+The program displays the PID of the parent process and the child process.
+
+When I ran the program, both processes were created successfully.
+
+2. Starting Processes in the Background
+
+I used:
+
+sleep 300 &
+
+This command starts the sleep process in the background.
+
+Then, I used:
+
+jobs
+
+To display the background processes.
+
+3. Stopping Processes
+
+First, I used:
+
+ps aux | grep sleep
+
+To find the PID of the sleep process.
+
+Then, I used:
+
+kill PID
+
+To stop the process.
+
+I checked again using ps aux | grep sleep.
+
+4. Pausing and Resuming a Process
+
+I used:
+
+kill -STOP PID
+
+To pause the process.
+
+Then, I used:
+
+kill -CONT PID
+
+To resume the process.
+
+I checked the process again using ps aux | grep sleep.
+
+5. Role of the Linker
+
+I created two C files.
+
+file1.c:
+
+This file contains the hello() function, which prints a message.
+
+file2.c:
+
+This file contains the main() function and calls hello().
+
+I compiled both files using:
+
+gcc file1.c file2.c -o output_program
+
+Then, I ran the program:
+
+./output_program
+
+The output was:
+
+Nousiba
+
+I changed the message inside file1.c and compiled the program again. The output changed to the new message.
+
+The linker combines the two files and connects the function call with its definition to create an executable program.
+
+6. Role of the Loader
+
+I created a simple C program called simple_program.c.
+
+The program prints:
+
+This is a simple program.
+
+I compiled it using:
+
+gcc simple_program.c -o simple_program
+
+Then, I used:
+
+ldd simple_program
+
+The output showed these shared libraries:
+
+- linux-vdso.so.1
+- libc.so.6
+- /lib64/ld-linux-x86-64.so.2
+
+The loader loads the executable program into memory and prepares it to run.
+
+Conclusion
+
+In this work, I practiced creating and managing processes using Linux commands. I also learned how the linker combines C files and how to check the shared libraries used by a program.
